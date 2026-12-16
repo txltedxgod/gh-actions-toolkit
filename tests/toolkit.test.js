@@ -3,8 +3,8 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
 
-const { determineBumpType, calculateNextVersion } = require('../dist/semver.js');
-const { generateChangelog } = require('../dist/changelog.js');
+const { determineBumpType, calculateNextVersion } = require('../build-test/semver.js');
+const { generateChangelog } = require('../build-test/changelog.js');
 
 test('determineBumpType does not trigger major on unrelated exclamation marks', () => {
   const bump = determineBumpType([
