@@ -1,5 +1,7 @@
 # gh-actions-toolkit
 
+[English](README.md) · [Українська](README.uk.md)
+
 > Custom **GitHub Action** in TypeScript for automated Semantic Versioning (SemVer) calculation, changelog generation, and release tagging from conventional commits.
 
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.3-3178C6?style=flat-square&logo=typescript)](https://typescriptlang.org)
