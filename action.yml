@@ -10,7 +10,7 @@ inputs:
     default: "v"
     required: false
   default-bump:
-    description: "Default fallback bump when no conventional commits found (patch, minor, major)"
+    description: "Default fallback bump when no conventional commits found (patch, minor, major, none)"
     default: "patch"
     required: false
 outputs:
