@@ -2,43 +2,48 @@
 
 [English](README.md) · [Українська](README.uk.md)
 
+[![CI](https://github.com/txltedxgod/gh-actions-toolkit/actions/workflows/ci.yml/badge.svg)](https://github.com/txltedxgod/gh-actions-toolkit/actions/workflows/ci.yml)
+![License: MIT](https://img.shields.io/badge/License-MIT-3DA639.svg)
+
 Custom GitHub Action for automated SemVer version bumping and Conventional Commits changelog generation (`action.yml` -> `dist/index.js`).
+
+## Highlights
+
+- **Focused TypeScript codebase** — structured around `action.yml`.
+- **Automated verification** — includes local checks and GitHub Actions CI.
 
 ---
 
-## Inputs & Outputs
+## Architecture
 
-| Input | Default | Description |
-| :--- | :--- | :--- |
-| `github-token` | *required* | GitHub token (`${{ secrets.GITHUB_TOKEN }}`) |
-| `tag-prefix` | `v` | Prefix added to generated release tags |
-| `default-bump` | `patch` | Fallback bump (`patch`, `minor`, `major`, `none`) when no conventional commits match |
-
-Outputs: `version`, `tag`, `changelog`.
-
-## Usage
-
-```yaml
-- name: Calculate Next Version & Changelog
-  id: semver
-  uses: txltedxgod/gh-actions-toolkit@main
-  with:
-    github-token: ${{ secrets.GITHUB_TOKEN }}
-    tag-prefix: v
-    default-bump: patch
-
-- name: Print Results
-  run: |
-    echo "Tag: ${{ steps.semver.outputs.tag }}"
-    echo "${{ steps.semver.outputs.changelog }}"
+```mermaid
+flowchart LR
+    CLI[Client / HTTP] --> API[FastAPI / App Entrypoint]
+    API --> SVC[Core Logic & Storage]
 ```
 
-## Development & Testing
+## Project layout
+
+```text
+action.yml
+package-lock.json
+package.json
+src/ (changelog.ts, main.ts, semver.ts)
+tests/ (toolkit.test.js)
+tsconfig.json
+```
+
+## Quick start
 
 ```bash
 npm install
+npm run build
+```
+
+## Testing
+
+```bash
 npm test
-npm run bundle
 ```
 
 ## License

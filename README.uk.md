@@ -2,43 +2,48 @@
 
 [English](README.md) · [Українська](README.uk.md)
 
+[![CI](https://github.com/txltedxgod/gh-actions-toolkit/actions/workflows/ci.yml/badge.svg)](https://github.com/txltedxgod/gh-actions-toolkit/actions/workflows/ci.yml)
+![License: MIT](https://img.shields.io/badge/License-MIT-3DA639.svg)
+
 Кастомний GitHub Action для автоматичного розрахунку SemVer-версії та генерації changelog на основі Conventional Commits (`action.yml` -> `dist/index.js`).
+
+## Ключові особливості
+
+- **Чітка структура на TypeScript** — основні компоненти зосереджені в `action.yml`.
+- **Автоматична перевірка** — локальні тести та GitHub Actions CI.
 
 ---
 
-## Вхідні та вихідні параметри
+## Архітектура
 
-| Вхідний параметр | За замовчуванням | Опис |
-| :--- | :--- | :--- |
-| `github-token` | *обов'язково* | Токен GitHub (`${{ secrets.GITHUB_TOKEN }}`) |
-| `tag-prefix` | `v` | Префікс для згенерованих тегів релізу |
-| `default-bump` | `patch` | Запасний тип оновлення (`patch`, `minor`, `major`, `none`) |
-
-Вихідні параметри: `version`, `tag`, `changelog`.
-
-## Використання
-
-```yaml
-- name: Calculate Next Version & Changelog
-  id: semver
-  uses: txltedxgod/gh-actions-toolkit@main
-  with:
-    github-token: ${{ secrets.GITHUB_TOKEN }}
-    tag-prefix: v
-    default-bump: patch
-
-- name: Print Results
-  run: |
-    echo "Tag: ${{ steps.semver.outputs.tag }}"
-    echo "${{ steps.semver.outputs.changelog }}"
+```mermaid
+flowchart LR
+    CLI[Клієнт / HTTP] --> API[FastAPI / Точка входу]
+    API --> SVC[Основна логіка та сховище]
 ```
 
-## Розробка та тестування
+## Структура проєкту
+
+```text
+action.yml
+package-lock.json
+package.json
+src/ (changelog.ts, main.ts, semver.ts)
+tests/ (toolkit.test.js)
+tsconfig.json
+```
+
+## Швидкий старт
 
 ```bash
 npm install
+npm run build
+```
+
+## Тестування
+
+```bash
 npm test
-npm run bundle
 ```
 
 ## Ліцензія
